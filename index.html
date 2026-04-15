@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishNova</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(120deg, #0f2725, #204341, #2c645b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            width: 420px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 12px;
+            width: 100%;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .safe {
+            background: #d4edda;
+            color: green;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .phishing {
+            background: #f8d7da;
+            color: red;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        #loading {
+            display: none;
+            margin-top: 10px;
+            color: blue;
+        }
+    </style>
+
+    <script>
+        function showLoading() {
+            document.getElementById("loading").style.display = "block";
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🔐 PhishNova</h2>
+    <p>Phishing Detection System</p>
+
+    <form action="/predict" method="post" onsubmit="showLoading()">
+        <input name="url" placeholder="Enter URL..." required>
+        <button>Check Website</button>
+    </form>
+
+    <div id="loading">⏳ Checking...</div>
+
+    {% if prediction_text %}
+        <div class="{% if 'Legitimate' in prediction_text %}safe{% else %}phishing{% endif %}">
+            <h3>{{ prediction_text }}</h3>
+            <p>Risk Score: {{ score }}/10</p>
+        </div>
+    {% endif %}
+
+    <br>
+    <a href="/history">📜 History</a> |
+    <a href="/dashboard">📊 Dashboard</a>
+
+</div>
+
+</body>
+</html>
